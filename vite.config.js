@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         catalog: fileURLToPath(new URL('./catalog.html', import.meta.url)),
+        product: fileURLToPath(new URL('./product.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
       },
     },

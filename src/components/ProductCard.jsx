@@ -1,37 +1,25 @@
 import React from 'react';
-import { calculateDiscount, describeProduct, formatPrice, getProductStock } from '../products.js';
+import { describeProduct } from '../products.js';
+import ProductImage from './ProductImage.jsx';
+import ProductOffer from './ProductOffer.jsx';
 
 export default function ProductCard({ product }) {
-  const discount = calculateDiscount(product.price, product.discount);
-  const imageBase = `${import.meta.env.BASE_URL}images/${product.id}`;
+  const productUrl = `./product.html?id=${encodeURIComponent(product.id)}`;
+
   return (
     <article className="product-card">
       <figure className="product-card__media">
-        <img
-          src={`${imageBase}-640.webp`}
-          srcSet={`${imageBase}-320.webp 320w, ${imageBase}-640.webp 640w`}
-          sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1023px) 45vw, 380px"
-          width="640"
-          height="400"
-          alt={product.imageAlt}
-          loading="lazy"
-          decoding="async"
-        />
+        <a className="product-card__image-link" href={productUrl} aria-label={`Подробнее о ${product.name}`}>
+          <ProductImage product={product} sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1023px) 45vw, 380px" lazy />
+        </a>
       </figure>
       <div className="product-card__body">
-        <h3 className="product-card__name">{product.name}</h3>
+        <h3 className="product-card__name">
+          <a href={productUrl}>{product.name}</a>
+        </h3>
         <p className="product-card__specs">{describeProduct(product)}</p>
         <p className="product-card__description">{product.description}</p>
-        <p className="product-card__price">
-          {formatPrice(product.price - discount)}
-          {discount > 0 && (
-            <>
-              <del>{formatPrice(product.price)}</del>
-              <span className="tag product-card__discount" title="Скидка">−{product.discount}%</span>
-            </>
-          )}
-        </p>
-        <p className="tag product-card__status" data-available={product.stock > 0}>{getProductStock(product)}</p>
+        <ProductOffer product={product} />
       </div>
     </article>
   );
