@@ -3,7 +3,14 @@ import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import AboutPage from './pages/AboutPage.jsx';
+import CatalogPage from './pages/CatalogPage.jsx';
 import HomePage from './pages/HomePage.jsx';
+
+const pageComponents = {
+  home: HomePage,
+  catalog: CatalogPage,
+  about: AboutPage,
+};
 
 function getInitialTheme() {
   try {
@@ -14,6 +21,7 @@ function getInitialTheme() {
 }
 
 export default function App({ page }) {
+  const Page = pageComponents[page] ?? HomePage;
   const [theme, setTheme] = useState(getInitialTheme);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -30,7 +38,7 @@ export default function App({ page }) {
     <>
       <a className="skip-link" href="#main">К содержанию</a>
       <SiteHeader page={page} theme={theme} onThemeChange={toggleTheme} />
-      {page === 'about' ? <AboutPage /> : <HomePage />}
+      <Page />
       <SiteFooter page={page} />
       <BackToTop />
     </>
