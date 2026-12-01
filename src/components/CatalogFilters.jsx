@@ -1,19 +1,37 @@
 import React from 'react';
 
-export default function CatalogFilters({ layouts, filters, onChange, onReset }) {
+export default function CatalogFilters({ layouts, connections, filters, onChange, onToggleOption, onReset }) {
   return (
     <form className="catalog-filters" onSubmit={event => event.preventDefault()} onReset={onReset}>
       <h2 className="catalog-filters__title">Фильтры</h2>
 
-      <div className="field">
-        <label className="label" htmlFor="catalog-layout">Формат</label>
-        <div className="select is-fullwidth">
-          <select id="catalog-layout" value={filters.layout} onChange={event => onChange('layout', event.target.value)}>
-            <option value="">Все форматы</option>
-            {layouts.map(layout => <option key={layout} value={layout}>{layout}</option>)}
-          </select>
-        </div>
-      </div>
+      <fieldset className="field catalog-filters__options">
+        <legend className="label">Формат</legend>
+        {layouts.map(layout => (
+          <label key={layout} className="checkbox catalog-filters__checkbox">
+            <input
+              type="checkbox"
+              checked={filters.layouts.includes(layout)}
+              onChange={() => onToggleOption('layouts', layout)}
+            />
+            {layout}
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="field catalog-filters__options">
+        <legend className="label">Подключение</legend>
+        {connections.map(connection => (
+          <label key={connection} className="checkbox catalog-filters__checkbox">
+            <input
+              type="checkbox"
+              checked={filters.connections.includes(connection)}
+              onChange={() => onToggleOption('connections', connection)}
+            />
+            {connection}
+          </label>
+        ))}
+      </fieldset>
 
       <div className="field">
         <label className="label" htmlFor="catalog-max-price">Цена до, ₽</label>

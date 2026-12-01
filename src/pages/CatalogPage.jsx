@@ -5,7 +5,8 @@ import ProductCard from '../components/ProductCard.jsx';
 import { calculateDiscount, products } from '../products.js';
 
 const layouts = [...new Set(products.map(product => product.layout))];
-const defaultFilters = { layout: '', maxPrice: '', inStock: false, onSale: false };
+const connections = [...new Set(products.flatMap(product => product.connection))];
+const defaultFilters = { layouts: [], connections: [], maxPrice: '', inStock: false, onSale: false };
 
 export default function CatalogPage() {
   const [filters, setFilters] = useState(defaultFilters);
@@ -13,7 +14,8 @@ export default function CatalogPage() {
   const visibleProducts = products.filter(product => {
     const discount = calculateDiscount(product.price, product.discount);
     return (
-      (!filters.layout || product.layout === filters.layout) &&
+      (filters.layouts.length === 0 || filters.layouts.includes(product.layout)) &&
+      filters.connections.every(connection => product.connection.includes(connection)) &&
       product.price - discount <= maxPrice &&
       (!filters.inStock || product.stock > 0) &&
       (!filters.onSale || discount > 0)
@@ -22,6 +24,15 @@ export default function CatalogPage() {
 
   function changeFilter(name, value) {
     setFilters(current => ({ ...current, [name]: value }));
+  }
+
+  function toggleOption(name, value) {
+    setFilters(current => ({
+      ...current,
+      [name]: current[name].includes(value)
+        ? current[name].filter(selected => selected !== value)
+        : [...current[name], value],
+    }));
   }
 
   function resetFilters(event) {
@@ -34,7 +45,7 @@ export default function CatalogPage() {
       <Breadcrumbs page="catalog" />
       <h1 className="catalog-title">Каталог клавиатур</h1>
       <div className="catalog-layout">
-        <CatalogFilters layouts={layouts} filters={filters} onChange={changeFilter} onReset={resetFilters} />
+        <CatalogFilters layouts={layouts} connections={connections} filters={filters} onChange={changeFilter} onToggleOption={toggleOption} onReset={resetFilters} />
         <div>
           <p className="catalog-count" role="status">Найдено моделей: {visibleProducts.length}</p>
           {visibleProducts.length > 0 ? (

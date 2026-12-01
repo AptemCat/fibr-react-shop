@@ -31,7 +31,7 @@ export default function ProductCard({ product }) {
             </>
           )}
         </p>
-        <p className="product-card__status">{getProductStock(product)}</p>
+        <p className="tag product-card__status" data-available={product.stock > 0}>{getProductStock(product)}</p>
       </div>
     </article>
   );
