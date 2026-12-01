@@ -1,6 +1,23 @@
-import React from 'react'
-import { createRoot } from 'react-dom/client'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import App from './App.jsx'
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import 'bulma/css/bulma.min.css';
+import './styles.css';
+import App from './App.jsx';
+import { calculateDiscount, describeProduct, formatPrice, getProductStock, products } from './products.js';
 
-createRoot(document.getElementById('root')).render(<App />)
+if (import.meta.env.DEV) {
+  console.table(products.map(product => {
+    const discount = calculateDiscount(product.price, product.discount);
+    return {
+      Товар: product.name,
+      Цена: formatPrice(product.price),
+      Скидка: formatPrice(discount),
+      Итого: formatPrice(product.price - discount),
+      Статус: getProductStock(product),
+      Описание: describeProduct(product),
+    }
+  }));
+}
+
+const root = document.getElementById('root');
+createRoot(root).render(<App page={root.dataset.page ?? 'home'} />);

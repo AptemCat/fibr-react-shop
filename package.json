@@ -9,9 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "bootstrap": "^5.3.8",
+    "bulma": "^1.0.4",
     "react": "18.3.1",
-    "react-bootstrap": "^2.10.10",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
