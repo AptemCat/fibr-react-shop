@@ -4,7 +4,7 @@ import FavoriteButton from './FavoriteButton.jsx';
 import ProductImage from './ProductImage.jsx';
 import ProductOffer from './ProductOffer.jsx';
 
-export default function ProductCard({ product, selectedForComparison = false, onCompareToggle }) {
+export default function ProductCard({ product, heading: Heading = 'h3', selectedForComparison = false, onCompareToggle }) {
   const productUrl = `./product.html?id=${encodeURIComponent(product.id)}`;
 
   return (
@@ -16,9 +16,9 @@ export default function ProductCard({ product, selectedForComparison = false, on
         <FavoriteButton product={product} />
       </figure>
       <div className="product-card__body">
-        <h3 className="product-card__name">
+        <Heading className="product-card__name">
           <a href={productUrl}>{product.name}</a>
-        </h3>
+        </Heading>
         <p className="product-card__specs">{describeProduct(product)}</p>
         <p className="product-card__description">{product.description}</p>
         <ProductOffer product={product} />

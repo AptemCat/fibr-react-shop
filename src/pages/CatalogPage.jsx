@@ -88,6 +88,7 @@ export default function CatalogPage() {
                 <ProductCard
                   key={product.id}
                   product={product}
+                  heading="h2"
                   selectedForComparison={comparisonIds.includes(product.id)}
                   onCompareToggle={toggleComparison}
                 />

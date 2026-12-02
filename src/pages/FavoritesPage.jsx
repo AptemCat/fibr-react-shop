@@ -15,7 +15,7 @@ export default function FavoritesPage() {
       <h1 className="catalog-title">Избранное</h1>
       {favorites.length > 0 ? (
         <div className="catalog-grid">
-          {favorites.map(product => <ProductCard key={product.id} product={product} />)}
+          {favorites.map(product => <ProductCard key={product.id} product={product} heading="h2" />)}
         </div>
       ) : (
         <div className="favorites-empty">
