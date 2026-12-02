@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import CatalogFilters from '../components/CatalogFilters.jsx';
+import ComparisonTable from '../components/ComparisonTable.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { calculateDiscount, products } from '../products.js';
 
@@ -10,6 +11,8 @@ const defaultFilters = { layouts: [], connections: [], maxPrice: '', inStock: fa
 
 export default function CatalogPage() {
   const [filters, setFilters] = useState(defaultFilters);
+  const [comparisonIds, setComparisonIds] = useState([]);
+  const comparisonProducts = products.filter(product => comparisonIds.includes(product.id));
   const maxPrice = filters.maxPrice === '' ? Infinity : Number(filters.maxPrice);
   const visibleProducts = products.filter(product => {
     const discount = calculateDiscount(product.price, product.discount);
@@ -35,6 +38,12 @@ export default function CatalogPage() {
     }));
   }
 
+  function toggleComparison(id) {
+    setComparisonIds(current => current.includes(id)
+      ? current.filter(selected => selected !== id)
+      : [...current, id]);
+  }
+
   function resetFilters(event) {
     event.preventDefault();
     setFilters(defaultFilters);
@@ -48,15 +57,33 @@ export default function CatalogPage() {
         <CatalogFilters layouts={layouts} connections={connections} filters={filters} onChange={changeFilter} onToggleOption={toggleOption} onReset={resetFilters} />
         <div>
           <p className="catalog-count" role="status">Найдено моделей: {visibleProducts.length}</p>
+          <div className="comparison-controls">
+            <p role="status">Для сравнения выбрано: {comparisonProducts.length}</p>
+            {comparisonProducts.length < 2 && <p>Отметьте хотя бы две модели.</p>}
+            {comparisonProducts.length >= 2 && <a href="#comparison">Перейти к сравнению</a>}
+            {comparisonProducts.length > 0 && (
+              <button className="button comparison-controls__clear" type="button" onClick={() => setComparisonIds([])}>
+                Очистить сравнение
+              </button>
+            )}
+          </div>
           {visibleProducts.length > 0 ? (
             <div className="catalog-grid">
-              {visibleProducts.map(product => <ProductCard key={product.id} product={product} />)}
+              {visibleProducts.map(product => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  selectedForComparison={comparisonIds.includes(product.id)}
+                  onCompareToggle={toggleComparison}
+                />
+              ))}
             </div>
           ) : (
             <p className="catalog-empty">По этим фильтрам ничего не найдено. Измените условия или сбросьте фильтры.</p>
           )}
         </div>
       </div>
+      {comparisonProducts.length >= 2 && <ComparisonTable products={comparisonProducts} />}
     </main>
   );
 }

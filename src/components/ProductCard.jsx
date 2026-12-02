@@ -3,7 +3,7 @@ import { describeProduct } from '../products.js';
 import ProductImage from './ProductImage.jsx';
 import ProductOffer from './ProductOffer.jsx';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, selectedForComparison = false, onCompareToggle }) {
   const productUrl = `./product.html?id=${encodeURIComponent(product.id)}`;
 
   return (
@@ -20,6 +20,20 @@ export default function ProductCard({ product }) {
         <p className="product-card__specs">{describeProduct(product)}</p>
         <p className="product-card__description">{product.description}</p>
         <ProductOffer product={product} />
+        <a className="button shop-button product-card__details" href={productUrl} aria-label={`Подробнее о товаре ${product.name}`}>
+          Подробнее
+        </a>
+        {onCompareToggle && (
+          <label className="checkbox product-card__compare">
+            <input
+              type="checkbox"
+              checked={selectedForComparison}
+              onChange={() => onCompareToggle(product.id)}
+              aria-label={`Сравнить ${product.name}`}
+            />
+            Сравнить
+          </label>
+        )}
       </div>
     </article>
   );
