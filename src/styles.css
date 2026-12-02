@@ -301,7 +301,8 @@ a:hover { color: inherit; }
 }
 
 .catalog-filters__title { margin-bottom: 1rem; font-size: 1.3rem; font-weight: 700; }
-.catalog-filters .label { color: var(--frame-ink); }
+.catalog-filters .label, .catalog-search .label { color: var(--frame-ink); }
+.catalog-search .input,
 .catalog-filters .input,
 .catalog-filters__reset.button {
   background: var(--frame-paper);
@@ -309,6 +310,7 @@ a:hover { color: inherit; }
   border-color: var(--frame-border);
 }
 
+.catalog-search .input:focus-visible,
 .catalog-filters :is(input, button):focus-visible {
   outline: 2px solid var(--frame-focus);
   outline-offset: 2px;

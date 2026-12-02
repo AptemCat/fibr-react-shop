@@ -10,13 +10,17 @@ const connections = [...new Set(products.flatMap(product => product.connection))
 const defaultFilters = { layouts: [], connections: [], maxPrice: '', inStock: false, onSale: false };
 
 export default function CatalogPage() {
+  const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(defaultFilters);
   const [comparisonIds, setComparisonIds] = useState([]);
   const comparisonProducts = products.filter(product => comparisonIds.includes(product.id));
   const maxPrice = filters.maxPrice === '' ? Infinity : Number(filters.maxPrice);
+  const searchTerms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const visibleProducts = products.filter(product => {
+    const name = product.name.toLowerCase();
     const discount = calculateDiscount(product.price, product.discount);
     return (
+      searchTerms.every(term => name.includes(term)) &&
       (filters.layouts.length === 0 || filters.layouts.includes(product.layout)) &&
       filters.connections.every(connection => product.connection.includes(connection)) &&
       product.price - discount <= maxPrice &&
@@ -56,6 +60,17 @@ export default function CatalogPage() {
       <div className="catalog-layout">
         <CatalogFilters layouts={layouts} connections={connections} filters={filters} onChange={changeFilter} onToggleOption={toggleOption} onReset={resetFilters} />
         <div>
+          <div className="field catalog-search" role="search">
+            <label className="label" htmlFor="catalog-search">Поиск по названию</label>
+            <input
+              className="input"
+              id="catalog-search"
+              type="search"
+              placeholder="Например, Keychron V1"
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+            />
+          </div>
           <p className="catalog-count" role="status">Найдено моделей: {visibleProducts.length}</p>
           <div className="comparison-controls">
             <p role="status">Для сравнения выбрано: {comparisonProducts.length}</p>
@@ -79,7 +94,7 @@ export default function CatalogPage() {
               ))}
             </div>
           ) : (
-            <p className="catalog-empty">По этим фильтрам ничего не найдено. Измените условия или сбросьте фильтры.</p>
+            <p className="catalog-empty">Ничего не найдено. Попробуйте изменить запрос или фильтры.</p>
           )}
         </div>
       </div>
