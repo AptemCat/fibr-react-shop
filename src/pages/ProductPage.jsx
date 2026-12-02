@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import FavoriteButton from '../components/FavoriteButton.jsx';
 import ProductImage from '../components/ProductImage.jsx';
 import ProductOffer from '../components/ProductOffer.jsx';
 import { products } from '../products.js';
@@ -23,6 +24,7 @@ export default function ProductPage() {
           <div className="product-detail__layout">
             <figure className="product-detail__media">
               <ProductImage product={product} sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1248px) 62vw, 740px" />
+              <FavoriteButton product={product} />
             </figure>
             <div className="product-detail__body">
               <ProductOffer product={product} />

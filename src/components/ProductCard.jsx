@@ -1,5 +1,6 @@
 import React from 'react';
 import { describeProduct } from '../products.js';
+import FavoriteButton from './FavoriteButton.jsx';
 import ProductImage from './ProductImage.jsx';
 import ProductOffer from './ProductOffer.jsx';
 
@@ -12,6 +13,7 @@ export default function ProductCard({ product, selectedForComparison = false, on
         <a className="product-card__image-link" href={productUrl} aria-label={`Подробнее о ${product.name}`}>
           <ProductImage product={product} sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1023px) 45vw, 380px" lazy />
         </a>
+        <FavoriteButton product={product} />
       </figure>
       <div className="product-card__body">
         <h3 className="product-card__name">

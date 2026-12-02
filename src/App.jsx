@@ -4,6 +4,7 @@ import SiteFooter from './components/SiteFooter.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
+import FavoritesPage from './pages/FavoritesPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 
@@ -11,6 +12,7 @@ const pageComponents = {
   home: HomePage,
   catalog: CatalogPage,
   product: ProductPage,
+  favorites: FavoritesPage,
   about: AboutPage,
 };
 

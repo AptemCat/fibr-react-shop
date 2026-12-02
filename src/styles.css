@@ -492,3 +492,25 @@ a:hover { color: inherit; }
 }
 
 .catalog-comparison__table.table thead { background: var(--frame-paper); }
+
+.product-card__media,
+.product-detail__media { position: relative; }
+
+.favorite-button.button {
+  position: absolute;
+  inset-block-start: .65rem;
+  inset-inline-end: .65rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--frame-surface);
+  color: var(--frame-ink);
+  border: 1px solid var(--frame-border);
+  border-radius: 50%;
+  box-shadow: 0 .15rem .5rem #0002;
+}
+
+.favorite-button.button:hover { border-color: var(--frame-muted); }
+.favorite-button.button[aria-pressed="true"] { background: var(--frame-accent); color: #22231f; }
+
+.favorites-empty { display: grid; justify-items: start; gap: 1rem; color: var(--frame-muted); }
