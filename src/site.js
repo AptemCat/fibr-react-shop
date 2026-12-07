@@ -1,7 +1,7 @@
 export const pages = {
   home: { title: 'Главная', href: './index.html' },
   catalog: { title: 'Каталог', href: './catalog.html' },
-  favorites: { title: 'Избранное', href: './favorites.html' },
+  account: { title: 'Личный кабинет', href: './account.html' },
   about: { title: 'О нас', href: './about.html' },
 };
 

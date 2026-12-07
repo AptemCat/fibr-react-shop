@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { FavoritesContext } from './FavoritesProvider.jsx';
+import { AppContext } from './AppProvider.jsx';
 
 export default function FavoriteButton({ product }) {
-  const { favoriteIds, toggleFavorite } = useContext(FavoritesContext);
+  const { favoriteIds, toggleFavorite } = useContext(AppContext);
   const isFavorite = favoriteIds.includes(product.id);
 
   return (
