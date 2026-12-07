@@ -28,16 +28,8 @@ function readCart() {
   }
 }
 
-function getInitialTheme() {
-  try {
-    const savedTheme = localStorage.getItem('frame-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
-  } catch { }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 export default function AppProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
