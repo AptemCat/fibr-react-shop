@@ -555,3 +555,19 @@ a:hover { color: inherit; }
 .cart-item p { color: var(--frame-muted); }
 .cart-item__quantity { display: flex; align-items: center; gap: .65rem; }
 .account-cart__total { margin-top: 1rem; font-size: 1.25rem; }
+
+.product-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem;
+  color: var(--frame-muted);
+  font-size: .9rem;
+}
+
+.product-rating strong, .product-review strong { color: var(--frame-ink); }
+.product-rating__stars { color: var(--frame-focus); white-space: nowrap; }
+.product-reviews { margin-top: clamp(2rem, 5vw, 4rem); }
+.product-reviews__list { display: grid; gap: .75rem; margin-top: 1rem; }
+.product-review { padding: 1rem 1.25rem; border: 1px solid var(--frame-border); border-radius: .65rem; background: var(--frame-surface); }
+.product-review__meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: .35rem; }

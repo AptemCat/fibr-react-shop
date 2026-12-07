@@ -3,6 +3,7 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
 import ProductImage from '../components/ProductImage.jsx';
 import ProductOffer from '../components/ProductOffer.jsx';
+import ProductReviews from '../components/ProductReviews.jsx';
 import { products } from '../products.js';
 import { pages } from '../site.js';
 
@@ -39,6 +40,7 @@ export default function ProductPage() {
               </table>
             </div>
           </div>
+          <ProductReviews reviews={product.reviews} />
         </article>
       ) : (
         <>
