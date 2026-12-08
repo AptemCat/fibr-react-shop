@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import AccountCart from '../components/AccountCart.jsx';
+import AccountHistory from '../components/AccountHistory.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { AppContext } from '../components/AppProvider.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -8,11 +9,11 @@ import { pages } from '../site.js';
 
 function readTab() {
   const tab = new URLSearchParams(window.location.search).get('tab');
-  return tab === 'favorites' ? 'favorites' : 'cart';
+  return tab === 'favorites' || tab === 'history' ? tab : 'cart';
 }
 
 export default function AccountPage() {
-  const { cart, favoriteIds } = useContext(AppContext);
+  const { cart, favoriteIds, viewedProducts } = useContext(AppContext);
   const favorites = favoriteIds.map(id => products.find(product => product.id === id)).filter(Boolean);
 
   const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
@@ -47,6 +48,9 @@ export default function AccountPage() {
         <a href="?tab=favorites" aria-current={activeTab === 'favorites' ? 'page' : undefined} onClick={event => selectTab(event, 'favorites')}>
           Избранное <span>({favorites.length})</span>
         </a>
+        <a href="?tab=history" aria-current={activeTab === 'history' ? 'page' : undefined} onClick={event => selectTab(event, 'history')}>
+          История просмотра <span>({viewedProducts.length})</span>
+        </a>
       </nav>
       {activeTab === 'cart' && <AccountCart />}
       {activeTab === 'favorites' && (
@@ -64,6 +68,7 @@ export default function AccountPage() {
           )}
         </section>
       )}
+      {activeTab === 'history' && <AccountHistory products={viewedProducts} />}
     </main>
   );
 }

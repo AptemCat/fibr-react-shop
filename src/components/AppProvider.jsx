@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { products } from '../products.js';
 import { findPromoCode } from '../promoCodes.js';
 
@@ -6,7 +6,20 @@ const storageKey = 'frame-favorites';
 const cartKey = 'frame-cart';
 const promoKey = 'frame-cart-promo';
 
+const historyKey = 'frame-view-history';
+const historyLimit = 10;
+
 export const AppContext = createContext(null);
+
+function readViewedProductIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(historyKey));
+    if (Array.isArray(ids)) {
+      return [...new Set(ids.filter(id => typeof id === 'string'))].slice(0, historyLimit);
+    }
+  } catch { }
+  return [];
+}
 
 function readFavoriteIds() {
   try {
@@ -92,8 +105,29 @@ export default function AppProvider({ children }) {
     });
   }
 
+  const [viewedIds, setViewedIds] = useState(readViewedProductIds);
+  const viewedProducts = viewedIds.map(id => products.find(product => product.id === id)).filter(Boolean);
+
+  useEffect(() => {
+    const refreshHistory = event => {
+      if (event.persisted) setViewedIds(readViewedProductIds());
+    };
+    window.addEventListener('pageshow', refreshHistory);
+    return () => window.removeEventListener('pageshow', refreshHistory);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(historyKey, JSON.stringify(viewedIds));
+    } catch { }
+  }, [viewedIds]);
+
+  const recordView = useCallback(id => {
+    setViewedIds(current => [id, ...current.filter(previousId => previousId !== id)].slice(0, historyLimit));
+  }, []);
+
   return (
-    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity, appliedPromoCode, setAppliedPromoCode }}>
+    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity, appliedPromoCode, setAppliedPromoCode, viewedProducts, recordView }}>
       {children}
     </AppContext.Provider>
   );

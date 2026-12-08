@@ -639,3 +639,15 @@ a:hover { color: inherit; }
 
 .account-tabs a:hover { color: var(--frame-ink); }
 .account-tabs a[aria-current="page"] { color: var(--frame-ink); border-bottom-color: var(--frame-accent); }
+
+.history-card {
+  min-width: 0;
+  border: 1px solid var(--frame-border);
+  border-radius: .65rem;
+  background: var(--frame-surface);
+}
+
+.history-card a { display: block; border-radius: inherit; }
+.history-card img { display: block; width: 100%; height: auto; border-radius: .65rem .65rem 0 0; }
+.history-card__body { display: grid; gap: .3rem; padding: 1rem; }
+.history-card a:hover strong { text-decoration: underline; }

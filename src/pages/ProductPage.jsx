@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import FavoriteButton from '../components/FavoriteButton.jsx';
 import ProductImage from '../components/ProductImage.jsx';
@@ -6,8 +6,10 @@ import ProductOffer from '../components/ProductOffer.jsx';
 import ProductReviews from '../components/ProductReviews.jsx';
 import { products } from '../products.js';
 import { pages } from '../site.js';
+import { AppContext } from '../components/AppProvider.jsx';
 
 export default function ProductPage() {
+  const { recordView } = useContext(AppContext);
   const id = new URLSearchParams(window.location.search).get('id');
   const product = products.find(item => item.id === id);
   const title = product?.name ?? 'Товар не найден';
@@ -15,6 +17,10 @@ export default function ProductPage() {
   useEffect(() => {
     document.title = `${title} — FRAME`;
   }, [title]);
+
+  useEffect(() => {
+    if (product) recordView(product.id);
+  }, [product, recordView]);
 
   return (
     <main id="main" className="shop-shell shop-section" tabIndex={-1}>
