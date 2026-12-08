@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { AppContext } from './AppProvider.jsx';
+import CartCheckout from './CartCheckout.jsx';
 import { calculateDiscount, formatPrice, products } from '../products.js';
 import { pages } from '../site.js';
 
@@ -39,7 +40,7 @@ export default function AccountCart() {
               </li>
             ))}
           </ul>
-          <p className="account-cart__total" role="status">Итого <strong>{formatPrice(total)}</strong></p>
+          <CartCheckout subtotal={total} />
         </>
       ) : (
         <div className="favorites-empty">
