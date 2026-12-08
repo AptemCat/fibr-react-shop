@@ -11,7 +11,10 @@ const defaultFilters = { layouts: [], connections: [], maxPrice: '', inStock: fa
 
 export default function CatalogPage() {
   const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState(defaultFilters);
+  const [filters, setFilters] = useState(() => {
+    const format = new URLSearchParams(window.location.search).get('format');
+    return layouts.includes(format) ? { ...defaultFilters, layouts: [format] } : defaultFilters;
+  });
   const [comparisonIds, setComparisonIds] = useState([]);
   const comparisonProducts = products.filter(product => comparisonIds.includes(product.id));
   const maxPrice = filters.maxPrice === '' ? Infinity : Number(filters.maxPrice);

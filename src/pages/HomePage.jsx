@@ -1,6 +1,7 @@
 import React from 'react';
 import keyboardSmall from '../assets/keyboard-640.webp';
 import keyboardLarge from '../assets/keyboard-1200.webp';
+import LayoutGuide from '../components/LayoutGuide.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { products } from '../products.js';
 
@@ -43,21 +44,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="formats" className="shop-shell shop-section format-guide">
-        <h2 className="shop-section__title">Как выбрать формат</h2>
-        <details>
-          <summary>65% — компактная раскладка со стрелками</summary>
-          <p>Подходит для небольшого стола. Клавиши F1–F12 доступны через функциональный слой.</p>
-        </details>
-        <details>
-          <summary>75% — функциональный ряд в компактном корпусе</summary>
-          <p>Сохраняет стрелки и F1–F12, а навигационные клавиши стоят ближе к основному блоку.</p>
-        </details>
-        <details>
-          <summary>80% / TKL — привычная раскладка без цифрового блока</summary>
-          <p>Отдельные блоки стрелок и навигации. Справа остаётся больше места для мыши.</p>
-        </details>
-      </section>
+      <LayoutGuide />
     </main>
   );
 }

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 128">
+  <rect width="320" height="128" rx="8" fill="#20211f"/>
+  <g fill="#6f7269">
+    <rect x="12" y="23" width="13" height="14" rx="2"/>
+    <rect x="28" y="23" width="13" height="14" rx="2"/>
+    <rect x="44" y="23" width="13" height="14" rx="2"/>
+    <rect x="60" y="23" width="13" height="14" rx="2"/>
+    <rect x="76" y="23" width="13" height="14" rx="2"/>
+    <rect x="92" y="23" width="13" height="14" rx="2"/>
+    <rect x="108" y="23" width="13" height="14" rx="2"/>
+    <rect x="124" y="23" width="13" height="14" rx="2"/>
+    <rect x="140" y="23" width="13" height="14" rx="2"/>
+    <rect x="156" y="23" width="13" height="14" rx="2"/>
+    <rect x="172" y="23" width="13" height="14" rx="2"/>
+    <rect x="188" y="23" width="13" height="14" rx="2"/>
+    <rect x="204" y="23" width="13" height="14" rx="2"/>
+    <rect x="220" y="23" width="29" height="14" rx="2"/>
+    <rect x="260" y="23" width="13" height="14" rx="2"/>
+    <rect x="12" y="40" width="21" height="14" rx="2"/>
+    <rect x="36" y="40" width="13" height="14" rx="2"/>
+    <rect x="52" y="40" width="13" height="14" rx="2"/>
+    <rect x="68" y="40" width="13" height="14" rx="2"/>
+    <rect x="84" y="40" width="13" height="14" rx="2"/>
+    <rect x="100" y="40" width="13" height="14" rx="2"/>
+    <rect x="116" y="40" width="13" height="14" rx="2"/>
+    <rect x="132" y="40" width="13" height="14" rx="2"/>
+    <rect x="148" y="40" width="13" height="14" rx="2"/>
+    <rect x="164" y="40" width="13" height="14" rx="2"/>
+    <rect x="180" y="40" width="13" height="14" rx="2"/>
+    <rect x="196" y="40" width="13" height="14" rx="2"/>
+    <rect x="212" y="40" width="13" height="14" rx="2"/>
+    <rect x="228" y="40" width="21" height="14" rx="2"/>
+    <rect x="260" y="40" width="13" height="14" rx="2"/>
+    <rect x="12" y="57" width="25" height="14" rx="2"/>
+    <rect x="40" y="57" width="13" height="14" rx="2"/>
+    <rect x="56" y="57" width="13" height="14" rx="2"/>
+    <rect x="72" y="57" width="13" height="14" rx="2"/>
+    <rect x="88" y="57" width="13" height="14" rx="2"/>
+    <rect x="104" y="57" width="13" height="14" rx="2"/>
+    <rect x="120" y="57" width="13" height="14" rx="2"/>
+    <rect x="136" y="57" width="13" height="14" rx="2"/>
+    <rect x="152" y="57" width="13" height="14" rx="2"/>
+    <rect x="168" y="57" width="13" height="14" rx="2"/>
+    <rect x="184" y="57" width="13" height="14" rx="2"/>
+    <rect x="200" y="57" width="13" height="14" rx="2"/>
+    <rect x="216" y="57" width="33" height="14" rx="2"/>
+    <rect x="260" y="57" width="13" height="14" rx="2"/>
+    <rect x="12" y="74" width="33" height="14" rx="2"/>
+    <rect x="48" y="74" width="13" height="14" rx="2"/>
+    <rect x="64" y="74" width="13" height="14" rx="2"/>
+    <rect x="80" y="74" width="13" height="14" rx="2"/>
+    <rect x="96" y="74" width="13" height="14" rx="2"/>
+    <rect x="112" y="74" width="13" height="14" rx="2"/>
+    <rect x="128" y="74" width="13" height="14" rx="2"/>
+    <rect x="144" y="74" width="13" height="14" rx="2"/>
+    <rect x="160" y="74" width="13" height="14" rx="2"/>
+    <rect x="176" y="74" width="13" height="14" rx="2"/>
+    <rect x="192" y="74" width="13" height="14" rx="2"/>
+    <rect x="208" y="74" width="13" height="14" rx="2"/>
+    <rect x="224" y="74" width="13" height="14" rx="2"/>
+    <rect x="12" y="91" width="17" height="14" rx="2"/>
+    <rect x="32" y="91" width="17" height="14" rx="2"/>
+    <rect x="52" y="91" width="17" height="14" rx="2"/>
+    <rect x="72" y="91" width="97" height="14" rx="2"/>
+    <rect x="172" y="91" width="13" height="14" rx="2"/>
+    <rect x="188" y="91" width="13" height="14" rx="2"/>
+    <rect x="204" y="91" width="13" height="14" rx="2"/>
+  </g>
+  <g fill="#ead070">
+    <rect x="244" y="74" width="13" height="14" rx="2"/>
+    <rect x="228" y="91" width="13" height="14" rx="2"/>
+    <rect x="244" y="91" width="13" height="14" rx="2"/>
+    <rect x="260" y="91" width="13" height="14" rx="2"/>
+  </g>
+</svg>
