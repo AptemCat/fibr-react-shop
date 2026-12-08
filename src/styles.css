@@ -621,3 +621,21 @@ a:hover { color: inherit; }
 .cart-checkout__amounts { border-top: 1px solid var(--frame-border); padding-top: .75rem; }
 .cart-checkout__amounts > div { display: flex; justify-content: space-between; gap: .5rem; }
 .cart-checkout__amounts dd { white-space: nowrap; }
+
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--frame-border);
+}
+
+.account-tabs a {
+  padding: .65rem .85rem;
+  border-bottom: 3px solid transparent;
+  color: var(--frame-muted);
+  font-weight: 700;
+}
+
+.account-tabs a:hover { color: var(--frame-ink); }
+.account-tabs a[aria-current="page"] { color: var(--frame-ink); border-bottom-color: var(--frame-accent); }

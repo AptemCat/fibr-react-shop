@@ -1,23 +1,41 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
+import { AppContext } from './AppProvider.jsx';
 import { calculatePromoDiscount, findPromoCode } from '../promoCodes.js';
 import { formatPrice } from '../products.js';
 
 export default function CartCheckout({ subtotal }) {
+  const { appliedPromoCode, setAppliedPromoCode } = useContext(AppContext);
   const [input, setInput] = useState('');
-  const [submittedCode, setSubmittedCode] = useState('');
-  const promo = findPromoCode(submittedCode);
+  const [error, setError] = useState('');
+  const promo = findPromoCode(appliedPromoCode);
   const discount = calculatePromoDiscount(promo, subtotal);
-  const error = submittedCode && !promo ? 'Промокод не найден.' : '';
   const belowMinimum = promo && subtotal < promo.minimumSubtotal;
+
+  function minimumMessage(code) {
+    return `Для ${code.code} сумма товаров должна быть от ${formatPrice(code.minimumSubtotal)}.`;
+  }
 
   function applyPromo(event) {
     event.preventDefault();
-    setSubmittedCode(input.trim());
+    const candidate = findPromoCode(input);
+    if (!candidate) {
+      setError('Промокод не найден.');
+      return;
+    }
+    if (subtotal < candidate.minimumSubtotal) {
+      setError(minimumMessage(candidate));
+      return;
+    }
+
+    setAppliedPromoCode(candidate.code);
+    setInput('');
+    setError('');
   }
 
   function removePromo() {
-    setSubmittedCode('');
+    setAppliedPromoCode('');
     setInput('');
+    setError('');
   }
 
   return (
@@ -31,19 +49,21 @@ export default function CartCheckout({ subtotal }) {
             className="input"
             id="cart-promo"
             value={input}
-            onChange={event => setInput(event.target.value)}
-            aria-invalid={Boolean(error || belowMinimum) || undefined}
+            onChange={event => {
+              setInput(event.target.value);
+              setError('');
+            }}
+            aria-invalid={Boolean(error) || undefined}
             aria-describedby="cart-promo-status"
             autoComplete="off"
             spellCheck={false}
           />
           <button className="button cart-action" type="submit" disabled={!input.trim()}>Применить</button>
-          {submittedCode && <button className="button cart-action" type="button" onClick={removePromo}>Убрать код</button>}
+          {appliedPromoCode && <button className="button cart-action" type="button" onClick={removePromo}>Убрать код</button>}
         </div>
         <p id="cart-promo-status" role="status">
-          {error}
-          {belowMinimum && `Для ${promo.code} сумма товаров должна быть от ${formatPrice(promo.minimumSubtotal)}.`}
-          {promo && !belowMinimum && `Промокод ${promo.code} применён.`}
+          {error || (belowMinimum && minimumMessage(promo))}
+          {promo && !belowMinimum && <span> Промокод {promo.code} применён.</span>}
         </p>
       </form>
 

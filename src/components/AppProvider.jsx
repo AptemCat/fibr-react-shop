@@ -1,8 +1,10 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { products } from '../products.js';
+import { findPromoCode } from '../promoCodes.js';
 
 const storageKey = 'frame-favorites';
 const cartKey = 'frame-cart';
+const promoKey = 'frame-cart-promo';
 
 export const AppContext = createContext(null);
 
@@ -25,6 +27,14 @@ function readCart() {
     }));
   } catch {
     return {};
+  }
+}
+
+function readAppliedPromoCode() {
+  try {
+    return findPromoCode(localStorage.getItem(promoKey) ?? '')?.code ?? '';
+  } catch {
+    return '';
   }
 }
 
@@ -56,12 +66,22 @@ export default function AppProvider({ children }) {
   }
 
   const [cart, setCart] = useState(readCart);
+  const cartEmpty = Object.keys(cart).length === 0;
+  const [appliedPromoCode, setAppliedPromoCode] = useState(() => cartEmpty ? '' : readAppliedPromoCode());
 
   useEffect(() => {
     try {
       localStorage.setItem(cartKey, JSON.stringify(cart));
     } catch { }
   }, [cart]);
+
+  useEffect(() => {
+    if (cartEmpty) setAppliedPromoCode('');
+    try {
+      if (!cartEmpty && appliedPromoCode) localStorage.setItem(promoKey, appliedPromoCode);
+      else localStorage.removeItem(promoKey);
+    } catch { }
+  }, [cartEmpty, appliedPromoCode]);
 
   function changeCartQuantity(product, change) {
     setCart(current => {
@@ -73,7 +93,7 @@ export default function AppProvider({ children }) {
   }
 
   return (
-    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity }}>
+    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity, appliedPromoCode, setAppliedPromoCode }}>
       {children}
     </AppContext.Provider>
   );
