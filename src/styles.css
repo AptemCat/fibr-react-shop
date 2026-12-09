@@ -313,7 +313,12 @@ a:hover { color: inherit; }
   }
   .site-header__nav[data-open="true"] { display: grid; gap: 0; }
   .site-header__nav a { padding-block: .65rem; }
-  .site-footer__inner { grid-template-columns: 1fr; }
+  .site-footer__inner {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 1.25rem 1rem;
+  }
+  .site-footer__brand { grid-column: 1 / -1; text-align: center; }
+  .site-footer__copyright { text-align: center; }
 }
 
 .catalog-title {

@@ -7,7 +7,7 @@ export default function SiteFooter({ page }) {
     <footer className="site-footer">
       <div className="shop-shell">
         <div className="site-footer__inner">
-          <div>
+          <div className="site-footer__brand">
             <a className="wordmark" href={pages.home.href}>
               <span className="wordmark__key" aria-hidden="true">F</span>
               FRAME
