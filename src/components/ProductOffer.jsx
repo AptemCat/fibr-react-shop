@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { AppContext } from './AppProvider.jsx';
 import { calculateDiscount, formatPrice, getProductStock } from '../products.js';
 
@@ -6,6 +6,12 @@ export default function ProductOffer({ product }) {
   const { cart, changeCartQuantity } = useContext(AppContext);
   const quantity = cart[product.id] ?? 0;
   const discount = calculateDiscount(product.price, product.discount);
+  const [addClicks, setAddClicks] = useState(0);
+
+  function addToCart() {
+    changeCartQuantity(product, 1);
+    setAddClicks(current => current + 1);
+  }
 
   return (
     <div className="product-offer">
@@ -25,11 +31,20 @@ export default function ProductOffer({ product }) {
             className="button cart-action"
             type="button"
             disabled={quantity >= product.stock}
-            onClick={() => changeCartQuantity(product, 1)}
+            onClick={addToCart}
           >
             {quantity >= product.stock ? 'Весь остаток в корзине' : 'В корзину'}
           </button>
-          <span role="status">{quantity > 0 && `В корзине: ${quantity}`}</span>
+          <span role="status">
+            {quantity > 0 && (
+              <span
+                key={addClicks}
+                className={addClicks > 0 ? 'product-offer__count product-offer__count--flash' : 'product-offer__count'}
+              >
+                В корзине: {quantity}
+              </span>
+            )}
+          </span>
         </div>
       )}
     </div>
