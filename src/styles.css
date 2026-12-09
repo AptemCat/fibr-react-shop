@@ -151,6 +151,11 @@ a:hover { color: inherit; }
   border-radius: .65rem;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.product-card, .history-card) { transition: transform 160ms ease-out; }
+  :is(.product-card, .history-card):hover { transform: scale(1.015); }
+}
+
 .product-offer__status.tag {
   align-self: flex-start;
   margin-top: .5rem;

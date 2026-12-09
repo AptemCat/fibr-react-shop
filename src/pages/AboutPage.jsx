@@ -7,7 +7,7 @@ export default function AboutPage() {
     <main id="main" className="shop-shell shop-section about-page" tabIndex={-1}>
       <Breadcrumbs page="about" />
       <h1 className="about-page__title">О нас</h1>
-      <p className="about-page__intro">FRAME — магазин механических клавиатур. Мы собрали модели разных форматов, от компактных со стрелками до полноразмерных с цифровым блоком.</p>
+      <p className="about-page__intro">FRAME — интернет-магазин механических клавиатур. Мы собрали модели разных форматов, от компактных со стрелками до полноразмерных с цифровым блоком.</p>
 
       <section className="about-section">
         <h2 className="shop-section__title">Сценарии выбора</h2>

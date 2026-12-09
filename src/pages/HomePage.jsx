@@ -8,7 +8,7 @@ import { products } from '../products.js';
 const featuredProducts = products
   .filter(product => product.discount > 0)
   .sort((first, second) => second.discount - first.discount)
-  .slice(0, 3);
+  .slice(0, 6);
 
 export default function HomePage() {
   return (
