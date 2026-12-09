@@ -1,6 +1,5 @@
 import React from 'react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
-import { contactEmail } from '../site.js';
 
 export default function AboutPage() {
   return (
@@ -46,12 +45,6 @@ export default function AboutPage() {
             <dd>Hot-swap позволяет менять переключатели без пайки. Перед покупкой сменного комплекта проверьте совместимость с конкретной моделью.</dd>
           </div>
         </dl>
-      </section>
-
-      <section id="contacts" className="about-section contact-card">
-        <h2 className="shop-section__title">Контакты</h2>
-        <p>Напишите нам, если нужна помощь с выбором клавиатуры или есть вопрос о товаре. Для подбора укажите бюджет, задачи и желаемый способ подключения.</p>
-        <address><a href={`mailto:${contactEmail}`}>{contactEmail}</a></address>
       </section>
     </main>
   );

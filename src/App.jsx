@@ -5,6 +5,7 @@ import SiteFooter from './components/SiteFooter.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
+import ContactsPage from './pages/ContactsPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ProductPage from './pages/ProductPage.jsx';
@@ -15,6 +16,7 @@ const pageComponents = {
   product: ProductPage,
   account: AccountPage,
   about: AboutPage,
+  contacts: ContactsPage,
 };
 
 export default function App({ page }) {

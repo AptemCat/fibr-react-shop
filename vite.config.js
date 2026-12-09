@@ -35,6 +35,7 @@ export default defineConfig({
         product: fileURLToPath(new URL('./product.html', import.meta.url)),
         account: fileURLToPath(new URL('./account.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
+        contacts: fileURLToPath(new URL('./contacts.html', import.meta.url)),
       },
     },
   },

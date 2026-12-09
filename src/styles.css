@@ -198,11 +198,12 @@ a:hover { color: inherit; }
 }
 
 .site-footer__inner p { margin-top: .5rem; }
-.site-footer__nav, .site-footer__contact { display: grid; align-content: start; gap: .4rem; }
-.site-footer__contact { font-style: normal; justify-items: start; }
-.site-footer__contact a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
-.site-footer__contact svg { flex: none; }
-.site-footer__contact a:hover { color: var(--frame-ink); text-decoration: underline; }
+.site-footer__nav, .contact-list ul { display: grid; align-content: start; gap: .55rem; }
+.contact-list { font-style: normal; }
+.contact-list li { display: flex; align-items: flex-start; gap: .55rem; }
+.contact-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.contact-list svg { flex: none; }
+.contact-list a:hover { color: var(--frame-ink); text-decoration: underline; }
 .site-footer__copyright { display: block; padding-block: .85rem; border-top: 1px solid var(--frame-border); }
 .site-footer__nav a:hover, .site-footer__nav a[aria-current="page"] { text-decoration: underline; }
 
@@ -213,6 +214,7 @@ a:hover { color: inherit; }
 
 
 .menu-toggle.button,
+.profile-link.button,
 .theme-toggle.button,
 .back-to-top.button {
   background: var(--frame-surface);
@@ -222,12 +224,15 @@ a:hover { color: inherit; }
 }
 
 .menu-toggle.button:hover,
+.profile-link.button:hover,
 .theme-toggle.button:hover,
 .back-to-top.button:hover { border-color: var(--frame-muted); }
 
 .menu-toggle.button,
+.profile-link.button,
 .theme-toggle.button { width: 2.75rem; height: 2.75rem; padding: 0; }
 
+.profile-link.button[aria-current="page"],
 .theme-toggle.button[aria-pressed="true"] { border-color: var(--frame-accent); }
 
 .back-to-top.button {
@@ -286,8 +291,7 @@ a:hover { color: inherit; }
 }
 .about-checklist dt { margin-bottom: .35rem; font-weight: 700; }
 .about-checklist dd { max-width: 72ch; }
-.contact-card p { max-width: 65ch; margin-bottom: 1rem; }
-.contact-card address { font-style: normal; }
+.contact-card p { max-width: 65ch; margin-block: 1rem; }
 .contact-card a { text-decoration: underline; overflow-wrap: anywhere; }
 
 @media (min-width: 768px) {
@@ -656,3 +660,16 @@ a:hover { color: inherit; }
 .history-card img { display: block; width: 100%; height: auto; border-radius: .65rem .65rem 0 0; }
 .history-card__body { display: grid; gap: .3rem; padding: 1rem; }
 .history-card a:hover strong { text-decoration: underline; }
+
+.contacts-layout { display: grid; gap: 1rem; }
+.contacts-map {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 45vw, 29rem);
+  border: 1px solid var(--frame-border);
+  border-radius: .65rem;
+}
+
+@media (min-width: 768px) {
+  .contacts-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}

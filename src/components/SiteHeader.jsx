@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { pages } from '../site.js';
+import { mainNavigation, pages } from '../site.js';
 
 export default function SiteHeader({ page, theme, onThemeChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,10 +33,22 @@ export default function SiteHeader({ page, theme, onThemeChange }) {
           </svg>
         </button>
         <nav id="site-menu" className="site-header__nav" data-open={menuOpen} aria-label="Основная навигация">
-          {Object.entries(pages).map(([id, link]) => (
-            <a key={id} href={link.href} aria-current={page === id ? 'page' : undefined}>{link.title}</a>
+          {mainNavigation.map(id => (
+            <a key={id} href={pages[id].href} aria-current={page === id ? 'page' : undefined}>{pages[id].title}</a>
           ))}
         </nav>
+        <a
+          className="button profile-link"
+          href={pages.account.href}
+          aria-label={pages.account.title}
+          aria-current={page === 'account' ? 'page' : undefined}
+          title={pages.account.title}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20v-1a7 7 0 0 1 14 0v1" />
+          </svg>
+        </a>
         <button className="button theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed={theme === 'dark'} onClick={onThemeChange}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {theme === 'dark' ? (

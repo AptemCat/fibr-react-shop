@@ -1,5 +1,6 @@
 import React from 'react';
-import { contactEmail, pages } from '../site.js';
+import { mainNavigation, pages } from '../site.js';
+import ContactList from './ContactList.jsx';
 
 export default function SiteFooter({ page }) {
   return (
@@ -14,19 +15,11 @@ export default function SiteFooter({ page }) {
             <p>Механические клавиатуры</p>
           </div>
           <nav className="site-footer__nav" aria-label="Навигация в подвале">
-            {Object.entries(pages).map(([id, link]) => (
-              <a key={id} href={link.href} aria-current={page === id ? 'page' : undefined}>{link.title}</a>
+            {mainNavigation.map(id => (
+              <a key={id} href={pages[id].href} aria-current={page === id ? 'page' : undefined}>{pages[id].title}</a>
             ))}
           </nav>
-          <address className="site-footer__contact">
-            <a href={`mailto:${contactEmail}`}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              <span>{contactEmail}</span>
-            </a>
-          </address>
+          <ContactList addressHref={pages.contacts.href} />
         </div>
         <small className="site-footer__copyright">© 2026 FRAME. Все права защищены.</small>
       </div>
