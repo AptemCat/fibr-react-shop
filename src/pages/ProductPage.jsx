@@ -46,7 +46,7 @@ export default function ProductPage() {
               </table>
             </div>
           </div>
-          <ProductReviews reviews={product.reviews} />
+          <ProductReviews product={product} />
         </article>
       ) : (
         <>

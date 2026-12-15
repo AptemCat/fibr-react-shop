@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { products } from '../products.js';
+import { summarizeCart } from '../cartSummary.js';
 import { findPromoCode } from '../promoCodes.js';
 
 const storageKey = 'frame-favorites';
@@ -49,6 +50,17 @@ function readAppliedPromoCode() {
   } catch {
     return '';
   }
+}
+
+const ordersKey = 'frame-orders';
+const reviewsKey = 'frame-added-reviews';
+
+function readList(key) {
+  try {
+    const list = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(list)) return list;
+  } catch { }
+  return [];
 }
 
 export default function AppProvider({ children }) {
@@ -126,8 +138,68 @@ export default function AppProvider({ children }) {
     setViewedIds(current => [id, ...current.filter(previousId => previousId !== id)].slice(0, historyLimit));
   }, []);
 
+  const [orders, setOrders] = useState(() => readList(ordersKey));
+  const [addedReviews, setAddedReviews] = useState(() => readList(reviewsKey));
+
+  useEffect(() => {
+    const refresh = event => {
+      if (!event.persisted) return;
+      const savedCart = readCart();
+      setCart(savedCart);
+      setAppliedPromoCode(Object.keys(savedCart).length ? readAppliedPromoCode() : '');
+      setOrders(readList(ordersKey));
+      setAddedReviews(readList(reviewsKey));
+    };
+    window.addEventListener('pageshow', refresh);
+    return () => window.removeEventListener('pageshow', refresh);
+  }, []);
+
+  function placeOrder(method) {
+    const summary = summarizeCart(cart, appliedPromoCode);
+    if (!summary.items.length) return null;
+
+    const order = {
+      ...summary,
+      id: `FR-${crypto.getRandomValues(new Uint32Array(2)).join('-')}`,
+      date: new Date().toISOString(),
+      method,
+      promoCode: summary.discount > 0 ? appliedPromoCode : '',
+    };
+
+    // Save the order before clearing the cart.
+    const nextOrders = [order, ...readList(ordersKey)];
+    try {
+      localStorage.setItem(ordersKey, JSON.stringify(nextOrders));
+    } catch {
+      return null;
+    }
+    setOrders(nextOrders);
+    setAppliedPromoCode('');
+    setCart({});
+    return order;
+  }
+
+  function addReview(productId, review) {
+    const nextReviews = [{ ...review, productId }, ...readList(reviewsKey)];
+    try {
+      localStorage.setItem(reviewsKey, JSON.stringify(nextReviews));
+    } catch {
+      return false;
+    }
+    setAddedReviews(nextReviews);
+    return true;
+  }
+
+  function getReviews(product) {
+    return [
+      ...addedReviews.filter(review => review?.productId === product.id && Number.isInteger(review.rating)
+        && review.rating >= 1 && review.rating <= 5 && typeof review.text === 'string' && typeof review.name === 'string'),
+      ...product.reviews,
+    ];
+  }
+
   return (
-    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity, appliedPromoCode, setAppliedPromoCode, viewedProducts, recordView }}>
+    <AppContext.Provider value={{ theme, toggleTheme, favoriteIds, toggleFavorite, cart, changeCartQuantity, appliedPromoCode, setAppliedPromoCode, viewedProducts, recordView, orders, placeOrder, addReview, getReviews }}>
       {children}
     </AppContext.Provider>
   );

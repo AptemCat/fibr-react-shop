@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { AppContext } from './AppProvider.jsx';
 import { describeProduct } from '../products.js';
 import FavoriteButton from './FavoriteButton.jsx';
 import ProductImage from './ProductImage.jsx';
@@ -6,6 +7,7 @@ import ProductOffer from './ProductOffer.jsx';
 import ProductRating from './ProductRating.jsx';
 
 export default function ProductCard({ product, heading: Heading = 'h3', selectedForComparison = false, onCompareToggle }) {
+  const { getReviews } = useContext(AppContext);
   const productUrl = `./product.html?id=${encodeURIComponent(product.id)}`;
 
   return (
@@ -20,7 +22,7 @@ export default function ProductCard({ product, heading: Heading = 'h3', selected
         <Heading className="product-card__name">
           <a href={productUrl}>{product.name}</a>
         </Heading>
-        <ProductRating reviews={product.reviews} />
+        <ProductRating reviews={getReviews(product)} />
         <p className="product-card__specs">{describeProduct(product)}</p>
         <p className="product-card__description">{product.description}</p>
         <ProductOffer product={product} />

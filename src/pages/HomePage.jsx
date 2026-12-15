@@ -1,6 +1,7 @@
 import React from 'react';
 import keyboardSmall from '../assets/keyboard-640.webp';
 import keyboardLarge from '../assets/keyboard-1200.webp';
+import KeyboardFinder from '../components/KeyboardFinder.jsx';
 import LayoutGuide from '../components/LayoutGuide.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { products } from '../products.js';
@@ -45,6 +46,7 @@ export default function HomePage() {
       </section>
 
       <LayoutGuide />
+      <KeyboardFinder />
     </main>
   );
 }
