@@ -797,3 +797,17 @@ a:hover { color: inherit; }
 .finder-results { margin-top: 1rem; }
 .finder-results ul { margin-block: .65rem; }
 .finder-results li { padding-block: .5rem; border-bottom: 1px solid var(--frame-border); }
+
+.frame-steps {
+  padding-inline-start: 1.65rem;
+}
+
+.frame-steps li {
+  padding: 1.1rem .5rem;
+  border-top: 1px solid var(--frame-border);
+}
+
+.frame-steps li::marker,
+.frame-steps h3 { font-weight: 700; }
+.frame-steps p { max-width: 72ch; margin-top: .35rem; color: var(--frame-muted); }
+.frame-section-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
